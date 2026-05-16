@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthCare Clinic</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5fbff;
+      color:#222;
+      line-height:1.6;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+    header{
+      width:100%;
+      background:#0b5ed7;
+      padding:15px 8%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      color:#fff;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#dbe9ff;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8% 60px;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:55px;
+      color:#0b5ed7;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#555;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#0b5ed7;
+      color:#fff;
+      padding:14px 28px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#0847a6;
+    }
+
+    .hero-image{
+      flex:1;
+      text-align:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:500px;
+    }
+
+    /* SECTION */
+    section{
+      padding:80px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      color:#0b5ed7;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* SERVICES */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .service-card{
+      background:#fff;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .service-card i{
+      font-size:50px;
+      color:#0b5ed7;
+      margin-bottom:20px;
+    }
+
+    .service-card h3{
+      margin-bottom:15px;
+    }
+
+    /* CONSULTATION FORM */
+    .consultation{
+      background:#eaf4ff;
+      border-radius:20px;
+      padding:50px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    form input,
+    form textarea,
+    form select{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      font-size:15px;
+    }
+
+    form textarea{
+      resize:none;
+      height:120px;
+      grid-column:1/3;
+    }
+
+    form button{
+      grid-column:1/3;
+      border:none;
+      cursor:pointer;
+      padding:15px;
+      border-radius:10px;
+      background:#0b5ed7;
+      color:#fff;
+      font-size:18px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    form button:hover{
+      background:#0847a6;
+    }
+
+    /* DOCTORS */
+    .doctor-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .doctor-card{
+      background:#fff;
+      border-radius:15px;
+      overflow:hidden;
+      text-align:center;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .doctor-card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+
+    .doctor-card h3{
+      margin-top:15px;
+    }
+
+    .doctor-card p{
+      margin-bottom:20px;
+      color:#777;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#0b5ed7;
+      color:#fff;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      form{
+        grid-template-columns:1fr;
+      }
+
+      form textarea,
+      form button{
+        grid-column:auto;
+      }
+
+      .consultation{
+        padding:25px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">MediCare+</div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#consult">Consultation</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <h1>Your Health Is Our Priority</h1>
+      <p>
+        Professional medical services with online consultation,
+        expert doctors, and 24/7 healthcare support.
+      </p>
+
+      <a href="#consult" class="btn">Book Consultation</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Doctor">
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Complete healthcare solutions for your family</p>
+    </div>
+
+    <div class="services">
+
+      <div class="service-card">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h3>General Checkup</h3>
+        <p>Regular health checkups with experienced doctors.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fa-solid fa-video"></i>
+        <h3>Online Consultation</h3>
+        <p>Consult with specialists through secure video calls.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h3>Cardiology</h3>
+        <p>Advanced heart care and monitoring services.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fa-solid fa-truck-medical"></i>
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency medical support and ambulance service.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONSULTATION -->
+  <section id="consult">
+
+    <div class="section-title">
+      <h2>Online Consultation Form</h2>
+      <p>Fill the form and our doctor will contact you</p>
+    </div>
+
+    <div class="consultation">
+
+      <form>
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select required>
+          <option value="">Select Department</option>
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Pediatrics</option>
+        </select>
+
+        <textarea placeholder="Describe your health issue"></textarea>
+
+        <button type="submit">Submit Consultation</button>
+
+      </form>
+
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors">
+
+    <div class="section-title">
+      <h2>Our Doctors</h2>
+      <p>Meet our experienced medical specialists</p>
+    </div>
+
+    <div class="doctor-grid">
+
+      <div class="doctor-card">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop" alt="Doctor">
+        <h3>Dr. John Smith</h3>
+        <p>Cardiologist</p>
+      </div>
+
+      <div class="doctor-card">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=800&auto=format&fit=crop" alt="Doctor">
+        <h3>Dr. Sarah Lee</h3>
+        <p>Neurologist</p>
+      </div>
+
+      <div class="doctor-card">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=800&auto=format&fit=crop" alt="Doctor">
+        <h3>Dr. David Wilson</h3>
+        <p>General Physician</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <p>© 2026 MediCare+ Clinic | Responsive Healthcare Website</p>
+  </footer>
+
+</body>
+</html>

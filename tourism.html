@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAVELIA | Tourism Portal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0b0b0b;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:35px;
+    font-family:'Cinzel',serif;
+    color:#00d4ff;
+    letter-spacing:3px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.4s;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#00d4ff;
+    transition:0.4s;
+}
+
+nav ul li a:hover{
+    color:#00d4ff;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1973&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero-content{
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:95px;
+    font-family:'Cinzel',serif;
+    letter-spacing:6px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    max-width:750px;
+    color:#e0e0e0;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    background:#00d4ff;
+    color:black;
+    font-size:16px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.5s;
+    font-weight:600;
+}
+
+.hero button:hover{
+    transform:scale(1.08);
+    background:white;
+}
+
+/* SECTION */
+
+.section{
+    padding:110px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:55px;
+    font-family:'Cinzel',serif;
+    color:#00d4ff;
+}
+
+.section-title p{
+    margin-top:15px;
+    color:#c0c0c0;
+}
+
+/* DESTINATIONS */
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.place-card{
+    background:#151515;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.place-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px rgba(0,212,255,0.4);
+}
+
+.place-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.place-card:hover img{
+    transform:scale(1.08);
+}
+
+.place-content{
+    padding:25px;
+}
+
+.place-content h3{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.place-content p{
+    color:#bdbdbd;
+    line-height:1.7;
+}
+
+.place-content button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    background:#00d4ff;
+    color:black;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:600;
+}
+
+.place-content button:hover{
+    background:white;
+}
+
+/* MAP SECTION */
+
+.map-container{
+    margin-top:50px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.map-container iframe{
+    width:100%;
+    height:500px;
+    border:none;
+}
+
+/* GUIDE SECTION */
+
+.guides{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.guide-card{
+    background:#171717;
+    padding:35px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.guide-card:hover{
+    transform:translateY(-10px);
+    background:#1f1f1f;
+}
+
+.guide-card h3{
+    font-size:28px;
+    margin-bottom:15px;
+    color:#00d4ff;
+}
+
+.guide-card p{
+    color:#c9c9c9;
+    line-height:1.8;
+}
+
+/* IMMERSIVE BANNER */
+
+.banner{
+    height:70vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.banner h2{
+    font-size:75px;
+    font-family:'Cinzel',serif;
+}
+
+.banner span{
+    color:#00d4ff;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    text-align:center;
+    padding:35px;
+}
+
+footer h3{
+    font-size:30px;
+    font-family:'Cinzel',serif;
+    color:#00d4ff;
+}
+
+footer p{
+    margin-top:10px;
+    color:#999;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .section-title h2{
+        font-size:40px;
+    }
+
+    .banner h2{
+        font-size:45px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">TRAVELIA</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Places</a></li>
+        <li><a href="#">Maps</a></li>
+        <li><a href="#">Guides</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Explore The World</h1>
+
+        <p>
+            Discover breathtaking destinations, immersive visuals,
+            travel guides, and interactive tourism experiences.
+        </p>
+
+        <button>Start Journey</button>
+
+    </div>
+
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Famous Places</h2>
+        <p>Top travel destinations around the globe</p>
+    </div>
+
+    <div class="destinations">
+
+        <div class="place-card">
+
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1973&auto=format&fit=crop">
+
+            <div class="place-content">
+                <h3>Paris</h3>
+
+                <p>
+                    Experience the romantic beauty of France with
+                    iconic landmarks and luxury culture.
+                </p>
+
+                <button>Explore</button>
+            </div>
+
+        </div>
+
+        <div class="place-card">
+
+            <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="place-content">
+                <h3>Tokyo</h3>
+
+                <p>
+                    Dive into futuristic city lights, modern
+                    technology, and rich Japanese traditions.
+                </p>
+
+                <button>Explore</button>
+            </div>
+
+        </div>
+
+        <div class="place-card">
+
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="place-content">
+                <h3>Dubai</h3>
+
+                <p>
+                    Explore luxury skyscrapers, golden deserts,
+                    and immersive nightlife experiences.
+                </p>
+
+                <button>Explore</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAP SECTION -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Interactive Travel Map</h2>
+        <p>Navigate destinations with immersive maps</p>
+    </div>
+
+    <div class="map-container">
+
+        <iframe
+        src="https://maps.google.com/maps?q=paris&t=&z=4&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- GUIDES -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Travel Guides</h2>
+        <p>Smart tips for unforgettable journeys</p>
+    </div>
+
+    <div class="guides">
+
+        <div class="guide-card">
+
+            <h3>Best Time To Visit</h3>
+
+            <p>
+                Plan your tours during ideal weather seasons
+                for the best travel experience.
+            </p>
+
+        </div>
+
+        <div class="guide-card">
+
+            <h3>Luxury Hotels</h3>
+
+            <p>
+                Stay in premium hotels with elegant comfort,
+                spa facilities, and world-class hospitality.
+            </p>
+
+        </div>
+
+        <div class="guide-card">
+
+            <h3>Local Culture</h3>
+
+            <p>
+                Discover traditions, cuisine, and local experiences
+                that make each destination unique.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMMERSIVE BANNER -->
+
+<section class="banner">
+
+    <h2>Travel Beyond <span>Imagination</span></h2>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>TRAVELIA</h3>
+
+    <p>© 2026 Tourism Portal | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>

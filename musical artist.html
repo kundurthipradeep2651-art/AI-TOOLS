@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ARION MUSIC | Official Website</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0d0d;
+    color:white;
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:38px;
+    color:#ff004c;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:4px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.4s;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:'';
+    width:0%;
+    height:2px;
+    background:#ff004c;
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    transition:0.4s;
+}
+
+nav ul li a:hover{
+    color:#ff004c;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero-content{
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:110px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:8px;
+    color:white;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#d9d9d9;
+    max-width:700px;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    background:#ff004c;
+    color:white;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.5s;
+    font-weight:600;
+}
+
+.hero button:hover{
+    transform:scale(1.08);
+    background:white;
+    color:black;
+}
+
+/* SECTION */
+
+.section{
+    padding:110px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:55px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:3px;
+    color:#ff004c;
+}
+
+.section-title p{
+    color:#bdbdbd;
+    margin-top:10px;
+}
+
+/* ALBUMS */
+
+.album-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.album-card{
+    background:#151515;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.album-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(255,0,76,0.5);
+}
+
+.album-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.album-card:hover img{
+    transform:scale(1.05);
+}
+
+.album-content{
+    padding:25px;
+}
+
+.album-content h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.album-content p{
+    color:#bcbcbc;
+    line-height:1.7;
+}
+
+/* AUDIO PLAYER */
+
+.player{
+    background:#141414;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    margin-top:50px;
+}
+
+.player img{
+    width:220px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.player h3{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+audio{
+    width:100%;
+    margin-top:20px;
+}
+
+/* CONCERTS */
+
+.schedule{
+    display:grid;
+    gap:25px;
+}
+
+.concert{
+    background:#161616;
+    padding:25px;
+    border-left:5px solid #ff004c;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.4s;
+}
+
+.concert:hover{
+    transform:translateX(10px);
+    background:#1e1e1e;
+}
+
+.concert h3{
+    font-size:24px;
+}
+
+.concert p{
+    color:#c9c9c9;
+    margin-top:5px;
+}
+
+.ticket-btn{
+    padding:12px 25px;
+    border:none;
+    background:#ff004c;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.ticket-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* SUBSCRIBE */
+
+.subscribe{
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    padding:100px 8%;
+    text-align:center;
+}
+
+.subscribe h2{
+    font-size:60px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:4px;
+}
+
+.subscribe p{
+    margin-top:15px;
+    color:#d0d0d0;
+}
+
+.subscribe-form{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.subscribe-form input{
+    width:320px;
+    padding:15px;
+    border:none;
+    border-radius:40px;
+    outline:none;
+    font-size:16px;
+}
+
+.subscribe-form button{
+    padding:15px 35px;
+    border:none;
+    background:#ff004c;
+    color:white;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.subscribe-form button:hover{
+    background:white;
+    color:black;
+}
+
+/* FOOTER */
+
+footer{
+    background:#090909;
+    text-align:center;
+    padding:30px;
+}
+
+footer p{
+    color:#999;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:60px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .section-title h2{
+        font-size:40px;
+    }
+
+    .concert{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .subscribe h2{
+        font-size:40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">ARION</div>
+
+    <ul>
+        <li><a href="#albums">Albums</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#tour">Concerts</a></li>
+        <li><a href="#fans">Fans</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Feel The Music</h1>
+
+        <p>
+            Experience electrifying performances, emotional albums,
+            and unforgettable live concerts from the world of ARION.
+        </p>
+
+        <button>Listen Now</button>
+    </div>
+
+</section>
+
+<!-- ALBUM SECTION -->
+
+<section class="section" id="albums">
+
+    <div class="section-title">
+        <h2>Latest Albums</h2>
+        <p>Discover the newest musical masterpieces</p>
+    </div>
+
+    <div class="album-grid">
+
+        <div class="album-card">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="album-content">
+                <h3>Midnight Echo</h3>
+                <p>
+                    A cinematic fusion of emotional vocals and
+                    electronic beats.
+                </p>
+            </div>
+        </div>
+
+        <div class="album-card">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="album-content">
+                <h3>Neon Dreams</h3>
+                <p>
+                    High-energy music with futuristic soundscapes
+                    and deep rhythms.
+                </p>
+            </div>
+        </div>
+
+        <div class="album-card">
+            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="album-content">
+                <h3>Lost Symphony</h3>
+                <p>
+                    A soulful musical journey inspired by modern
+                    orchestral vibes.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AUDIO PLAYER -->
+
+<section class="section" id="music">
+
+    <div class="section-title">
+        <h2>Featured Track</h2>
+        <p>Listen to the latest release</p>
+    </div>
+
+    <div class="player">
+
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1974&auto=format&fit=crop">
+
+        <h3>ARION - Night Pulse</h3>
+
+        <p>Stream the latest trending soundtrack</p>
+
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        </audio>
+
+    </div>
+
+</section>
+
+<!-- CONCERT SECTION -->
+
+<section class="section" id="tour">
+
+    <div class="section-title">
+        <h2>Concert Schedule</h2>
+        <p>Upcoming live performances worldwide</p>
+    </div>
+
+    <div class="schedule">
+
+        <div class="concert">
+            <div>
+                <h3>Hyderabad Music Arena</h3>
+                <p>June 12, 2026 | India</p>
+            </div>
+
+            <button class="ticket-btn">Book Tickets</button>
+        </div>
+
+        <div class="concert">
+            <div>
+                <h3>Mumbai Live Festival</h3>
+                <p>July 03, 2026 | India</p>
+            </div>
+
+            <button class="ticket-btn">Book Tickets</button>
+        </div>
+
+        <div class="concert">
+            <div>
+                <h3>Dubai Night Beats</h3>
+                <p>August 18, 2026 | UAE</p>
+            </div>
+
+            <button class="ticket-btn">Book Tickets</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUBSCRIBE -->
+
+<section class="subscribe" id="fans">
+
+    <h2>Join The Fan Club</h2>
+
+    <p>
+        Subscribe for exclusive albums, backstage access,
+        and concert updates.
+    </p>
+
+    <div class="subscribe-form">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 ARION MUSIC | Official Artist Website</p>
+</footer>
+
+</body>
+</html>

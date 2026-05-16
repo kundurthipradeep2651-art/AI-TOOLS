@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUXORA | Luxury Brand</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.4);
+}
+
+.logo{
+    font-size:32px;
+    font-family:'Cinzel',serif;
+    color:#d4af37;
+    letter-spacing:3px;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:15px;
+    transition:0.4s;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-5px;
+    background:#d4af37;
+    transition:0.4s;
+}
+
+nav ul li a:hover{
+    color:#d4af37;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero-content{
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:80px;
+    font-family:'Cinzel',serif;
+    letter-spacing:6px;
+    color:#fff;
+    text-transform:uppercase;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#d9d9d9;
+    max-width:700px;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    background:#d4af37;
+    color:black;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.5s;
+    border-radius:50px;
+}
+
+.hero button:hover{
+    transform:translateY(-5px) scale(1.05);
+    background:white;
+}
+
+/* FLOATING EFFECT */
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.8));
+}
+
+/* SECTION */
+
+.section{
+    padding:120px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:50px;
+    font-family:'Cinzel',serif;
+    color:#d4af37;
+}
+
+.section-title p{
+    margin-top:15px;
+    color:#bcbcbc;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:#141414;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.5s;
+    position:relative;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.02);
+    box-shadow:0 0 40px rgba(212,175,55,0.4);
+}
+
+.card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    font-size:28px;
+    font-family:'Cinzel',serif;
+    color:#fff;
+}
+
+.card-content p{
+    color:#bbbbbb;
+    margin-top:12px;
+    line-height:1.7;
+}
+
+.price{
+    margin-top:18px;
+    color:#d4af37;
+    font-size:24px;
+    font-weight:600;
+}
+
+.buy-btn{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    background:#d4af37;
+    color:black;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.buy-btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+/* LUXURY BANNER */
+
+.banner{
+    height:60vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1973&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.banner h2{
+    font-size:65px;
+    font-family:'Cinzel',serif;
+    color:white;
+}
+
+.banner span{
+    color:#d4af37;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 8%;
+    background:#050505;
+    text-align:center;
+}
+
+footer h3{
+    font-size:28px;
+    color:#d4af37;
+    font-family:'Cinzel',serif;
+}
+
+footer p{
+    margin-top:10px;
+    color:#999;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .banner h2{
+        font-size:38px;
+    }
+
+    .section-title h2{
+        font-size:36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">LUXORA</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Collection</a></li>
+        <li><a href="#">Luxury</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Luxury Redefined</h1>
+        <p>
+            Discover cinematic elegance, timeless fashion,
+            and premium handcrafted luxury collections made
+            for elite lifestyles.
+        </p>
+
+        <button>Explore Collection</button>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Premium Collection</h2>
+        <p>Crafted with perfection and timeless elegance</p>
+    </div>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1770&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Luxury Sneakers</h3>
+                <p>
+                    Premium designer sneakers with cinematic styling
+                    and elite comfort.
+                </p>
+                <div class="price">$899</div>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1887&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Royal Fashion</h3>
+                <p>
+                    Elegant clothing designed with luxury fabrics
+                    and premium detailing.
+                </p>
+                <div class="price">$1299</div>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1887&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Golden Watches</h3>
+                <p>
+                    Timeless craftsmanship with stunning luxury
+                    aesthetics and modern precision.
+                </p>
+                <div class="price">$2499</div>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BANNER -->
+
+<section class="banner">
+    <h2>Experience <span>Pure Luxury</span></h2>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>LUXORA</h3>
+    <p>© 2026 Luxury Brand. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
